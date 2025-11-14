@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Stock Data Visualizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body>
+    <h1>Stock Data Visualizer</h1>
+
+    {% if error %}
+      <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+      <div>
+        <label for="symbol">Stock symbol:</label>
+        <select id="symbol" name="symbol">
+          <option value="">-- Choose a symbol --</option>
+          {% for item in symbols %}
+            <option value="{{ item.symbol }}"
+              {% if selected_symbol == item.symbol %}selected{% endif %}>
+              {{ item.symbol }}{% if item.name %} - {{ item.name }}{% endif %}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <p>Chart type:</p>
+        <label>
+          <input type="radio" name="chart_type" value="line"
+            {% if form_values.chart_type == "line" %}checked{% endif %}>
+          Line
+        </label>
+        <label>
+          <input type="radio" name="chart_type" value="bar"
+            {% if form_values.chart_type == "bar" %}checked{% endif %}>
+          Bar
+        </label>
+      </div>
+
+      <div>
+        <label for="time_series">Time series:</label>
+        <select id="time_series" name="time_series">
+          <option value="intraday"
+            {% if form_values.time_series == "intraday" %}selected{% endif %}>
+            Intraday
+          </option>
+          <option value="daily"
+            {% if form_values.time_series == "daily" %}selected{% endif %}>
+            Daily
+          </option>
+          <option value="weekly"
+            {% if form_values.time_series == "weekly" %}selected{% endif %}>
+            Weekly
+          </option>
+          <option value="monthly"
+            {% if form_values.time_series == "monthly" %}selected{% endif %}>
+            Monthly
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label for="start_date">Start date:</label>
+        <input
+          type="date"
+          id="start_date"
+          name="start_date"
+          value="{{ form_values.start_date }}"
+        >
+      </div>
+
+      <div>
+        <label for="end_date">End date:</label>
+        <input
+          type="date"
+          id="end_date"
+          name="end_date"
+          value="{{ form_values.end_date }}"
+        >
+      </div>
+
+      <div>
+        <button type="submit">Show Chart</button>
+      </div>
+    </form>
+
+    {% if chart_image %}
+      <h2>Chart for {{ selected_symbol }}</h2>
+      <img
+        src="data:image/png;base64,{{ chart_image }}"
+        alt="Stock chart for {{ selected_symbol }}"
+        style="max-width: 100%; height: auto;"
+      >
+    {% endif %}
+  </body>
+</html>
